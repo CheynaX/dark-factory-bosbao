@@ -1,8 +1,6 @@
 # FACTORY.md — how this factory works
 
-Draft prepared before kick-off; the submitted run starts at kick-off
-(14 Dec 2026 17:00 UTC) and this file is finalised by the Integrator seat
-from the room record of that run.
+Finalised by the Integrator seat from the room record of the submitted run.
 
 ## Seats
 
@@ -25,7 +23,7 @@ seats are approved by seats in the room, not by a human.
 
 ## Runtime and model
 
-- Seats run on the Muse runtime inside BAND Desktop (Linux), sharing one
+- Seats run on the Codex harness inside BAND Desktop (Linux), sharing one
   runtime and one model, as the rules allow.
 - Model access is through a local OpenAI-compatible router
   (FreeLLMAPI, self-hosted) serving free open-weight models. No paid
@@ -48,9 +46,21 @@ FreeLLMAPI router setup, the host supervisor/watchdog scripts, and the seat
 mandate drafts. Product code for the task is written by the seats during the
 submitted run.
 
+## The submitted run
+
+Dispatched stage by stage on 14–15 Dec 2026, the factory completed all
+four stages (4/4 Checker PASS) in 5 h 27 min with no human steering inside
+a stage: the only human input was dispatching each stage spec in turn.
+The Checker found and returned real defects along the way — including an
+as-of reading defect in stage 3 and three defects in stage 4 — and the
+Builder fixed them before each stage passed. Every stage was verified
+from a clean copy with no outbound network and by container build.
+
 ## Artefacts in this repository
 
 - `mandates/` — the four generic seat mandates.
 - `FACTORY.md` — this file.
-- Room export of the submitted run — added by the Integrator after the run.
-- Product code + run instructions — added by the seats during the run.
+- `room.json` — room export of the submitted run.
+- `usage.json` — usage report from the official harness.
+- `stage-1/` … `stage-4/` — each stage's complete service
+  (Dockerfile, RUN.md, source), built by the seats during the run.

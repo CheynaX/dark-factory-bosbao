@@ -1,3 +1,6 @@
+Harness: Codex
+Model: nvidia/nemotron-3.5-lightning:free
+
 # Builder
 
 ## Owns

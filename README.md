@@ -3,12 +3,30 @@
 Submission repository for the Dark Factory Hackathon (Starfield Labs × BAND),
 team **BosBao** (solo).
 
-## Status
+## What was built
 
-Scaffolding only, prepared before kick-off as the rules allow. The submitted
-run starts at kick-off (14 Dec 2026 17:00 UTC); the product code, the room
-export, and the final version of this README are produced by the factory
-during that run, with no human steering.
+An HTTP service that tracks which software a fleet runs, which advisories it
+is exposed to, and which upgrades to make each day. Four stages, each a
+complete, buildable service in its own folder: `stage-1/` … `stage-4/`.
+
+## How to run
+
+Each stage folder is self-contained. From the repo root:
+
+```sh
+cd stage-4
+PORT=8000 python3 app.py
+```
+
+or, with Docker:
+
+```sh
+docker build -t exposure-stage4 ./stage-4
+docker run -p 8000:8000 -e PORT=8000 exposure-stage4
+```
+
+Use `stage-1/`, `stage-2/` or `stage-3/` for the earlier stages. Each folder
+has its own `RUN.md` and `Dockerfile`.
 
 ## The factory
 

@@ -1,0 +1,15 @@
+{
+  "workspace": "/home/hatch/workspace/dark-factory",
+  "sessions": 20,
+  "models": {
+    "kilo-auto": {
+      "input": 5848499,
+      "cache_write": 0,
+      "cache_read": 57604968,
+      "output": 318528,
+      "first": "2026-12-13T03:15:59.031Z",
+      "last": "2026-12-14T18:58:56.980Z",
+      "sessions": 20
+    }
+  }
+}
